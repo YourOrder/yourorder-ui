@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Товары · YourOrder</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">YourOrder</div>
+    <nav class="nav">
+      <a href="/">Главная</a>
+      <a href="/products">Товары</a>
+      <a href="/merchant">Кабинет торговца</a>
+      <a href="/admin" data-admin-only>Админ</a>
+      <a href="/login">Вход</a>
+    </nav>
+    <div class="user" data-user>Гость</div>
+  </header>
+  <main>
+    <div class="toolbar">
+      <h1>Каталог</h1>
+      <label>Страница <input name="page" type="number" min="0" value="0"></label>
+      <button data-load-products>Обновить</button>
+    </div>
+    <p class="status" data-status>Загрузка каталога.</p>
+    <section class="grid" data-products></section>
+  </main>
+  <script src="/app.js"></script>
+  <script>yourOrder.initProducts();</script>
+</body>
+</html>

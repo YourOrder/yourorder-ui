@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кабинет торговца · YourOrder</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">YourOrder</div>
+    <nav class="nav">
+      <a href="/">Главная</a>
+      <a href="/products">Товары</a>
+      <a href="/merchant">Кабинет торговца</a>
+      <a href="/admin" data-admin-only>Админ</a>
+      <a href="/login">Вход</a>
+    </nav>
+    <div class="user" data-user>Гость</div>
+  </header>
+  <main>
+    <h1>Кабинет торговца</h1>
+    <p class="status" data-status>Управляйте компаниями и товарами.</p>
+    <section class="split">
+      <div class="panel">
+        <form class="form-panel" data-company-form>
+          <h2>Создать компанию</h2>
+          <label>Название <input name="name" value="Demo Company" required></label>
+          <button>Создать компанию</button>
+        </form>
+
+        <section class="form-panel" data-company-panel hidden>
+          <h2>Активная компания</h2>
+          <label>Продавать от лица
+            <select name="activeCompanyId" data-company-switch required></select>
+          </label>
+          <div class="toolbar">
+            <button type="button" data-refresh-company>Обновить</button>
+            <button type="button" class="danger" data-leave-company>Выйти из компании</button>
+          </div>
+          <form class="compact-form" data-add-seller-form>
+            <label>User ID <input name="userId" placeholder="UUID пользователя" required></label>
+            <button>Добавить пользователя</button>
+          </form>
+          <div data-company-sellers></div>
+        </section>
+
+        <form class="form-panel" data-product-form hidden>
+          <h2>Товар</h2>
+          <label>Название <input name="name" value="Demo Product" required></label>
+          <label>Описание <input name="description" value="Тестовый товар"></label>
+          <label>Цена <input name="price" type="number" min="1" step="0.01" value="100" required></label>
+          <label>Количество <input name="quantity" type="number" min="1" value="5" required></label>
+          <button>Опубликовать товар</button>
+        </form>
+      </div>
+      <section>
+        <h2>Мои товары</h2>
+        <div data-merchant-products></div>
+      </section>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+  <script>yourOrder.initMerchant();</script>
+</body>
+</html>

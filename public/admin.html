@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Админ · YourOrder</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">YourOrder</div>
+    <nav class="nav">
+      <a href="/">Главная</a>
+      <a href="/products">Товары</a>
+      <a href="/merchant">Кабинет торговца</a>
+      <a href="/admin">Админ</a>
+      <a href="/login">Вход</a>
+    </nav>
+    <div class="user" data-user>Гость</div>
+  </header>
+  <main>
+    <div class="toolbar">
+      <h1>Админ-панель</h1>
+      <button data-admin-refresh>Обновить</button>
+    </div>
+    <p class="status" data-status>Доступ только для ADMIN.</p>
+    <section class="grid">
+      <article class="panel">
+        <h2>Пользователи</h2>
+        <div data-admin-users></div>
+      </article>
+      <article class="panel">
+        <h2>Компании</h2>
+        <div data-admin-companies></div>
+      </article>
+      <article class="panel">
+        <h2>Заказы</h2>
+        <div data-admin-orders></div>
+      </article>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+  <script>yourOrder.initAdmin();</script>
+</body>
+</html>

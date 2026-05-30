@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YourOrder</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">YourOrder</div>
+    <nav class="nav">
+      <a href="/">Главная</a>
+      <a href="/products">Товары</a>
+      <a href="/merchant">Кабинет торговца</a>
+      <a href="/admin" data-admin-only>Админ</a>
+      <a href="/login">Вход</a>
+    </nav>
+    <div class="user" data-user>Гость</div>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>Маркетплейс для покупателей и торговцев</h1>
+      <p class="muted">Покупатели видят каталог, торговцы управляют компаниями и товарами, администраторы контролируют пользователей, компании и заказы.</p>
+      <div class="toolbar">
+        <a class="button" href="/products">Открыть товары</a>
+        <a class="button" href="/merchant">Кабинет торговца</a>
+        <button data-logout data-auth-only>Выйти</button>
+      </div>
+    </section>
+    <section class="grid">
+      <article class="panel">
+        <h2>Покупатель</h2>
+        <p class="muted">Просмотр каталога и создание заказов через Auth Gateway.</p>
+      </article>
+      <article class="panel">
+        <h2>Торговец</h2>
+        <p class="muted">Создание компании, публикация товаров, контроль остатков.</p>
+      </article>
+      <article class="panel">
+        <h2>Администратор</h2>
+        <p class="muted">Роут /admin доступен только роли ADMIN.</p>
+      </article>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+  <script>yourOrder.initHome();</script>
+</body>
+</html>

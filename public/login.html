@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход · YourOrder</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">YourOrder</div>
+    <nav class="nav">
+      <a href="/">Главная</a>
+      <a href="/products">Товары</a>
+      <a href="/merchant">Кабинет торговца</a>
+      <a href="/admin" data-admin-only>Админ</a>
+    </nav>
+    <div class="user" data-user>Гость</div>
+  </header>
+  <main class="auth-page">
+    <section class="auth-shell">
+      <div class="auth-copy">
+        <p class="eyebrow">YourOrder demo</p>
+        <h1>Вход в систему</h1>
+        <p>Авторизуйся как покупатель, торговец или администратор и проверь полный сценарий работы через Auth Gateway.</p>
+        <p class="status" data-status>Введите данные пользователя.</p>
+      </div>
+      <div class="auth-forms">
+        <div class="auth-tabs" role="tablist" aria-label="Авторизация">
+          <button class="tab-button" type="button" role="tab" aria-selected="true" aria-controls="login-panel" data-auth-tab="login">Вход</button>
+          <button class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="register-panel" data-auth-tab="register">Регистрация</button>
+        </div>
+
+        <section id="login-panel" role="tabpanel" data-auth-panel="login">
+          <form class="form-panel" data-login-form>
+            <h2>Вход</h2>
+            <label>Login <input name="login" value="buyer_demo" required></label>
+            <label>Password <input name="password" type="password" value="123456" required></label>
+            <button type="submit">Войти</button>
+          </form>
+        </section>
+
+        <section id="register-panel" role="tabpanel" data-auth-panel="register" hidden>
+          <form class="form-panel" data-register-form>
+            <h2>Регистрация</h2>
+            <label>Username <input name="username" value="buyer_demo" required></label>
+            <label>Email <input name="email" type="email" value="buyer_demo@mail.local" required></label>
+            <label>Password <input name="password" type="password" value="123456" required></label>
+            <label>Role
+              <select name="role">
+                <option value="RETAILER">RETAILER</option>
+                <option value="SUPPLIER">SUPPLIER</option>
+                <option value="ADMIN">ADMIN</option>
+              </select>
+            </label>
+            <button type="submit">Зарегистрироваться</button>
+          </form>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+  <script>yourOrder.initLogin();</script>
+</body>
+</html>
