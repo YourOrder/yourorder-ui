@@ -8,13 +8,12 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">YourOrder</div>
+    <a class="brand" href="/">YourOrder</a>
     <nav class="nav">
-      <a href="/">Главная</a>
-      <a href="/products">Товары</a>
-      <a href="/merchant">Кабинет торговца</a>
-      <a href="/admin">Админ</a>
-      <a href="/login">Вход</a>
+      <a href="/products" data-role="RETAILER,ADMIN">Товары</a>
+      <a href="/merchant" data-role="SUPPLIER,ADMIN">Кабинет торговца</a>
+      <a href="/admin" data-admin-only>Админ</a>
+      <a href="/login" data-guest-only>Вход</a>
     </nav>
     <div class="user" data-user>Гость</div>
   </header>
@@ -37,7 +36,34 @@
         <h2>Заказы</h2>
         <div data-admin-orders></div>
       </article>
+      <article class="panel">
+        <h2>Платежи</h2>
+        <div data-admin-payments></div>
+      </article>
     </section>
+    <div class="modal-backdrop" data-user-modal hidden>
+      <section class="product-modal admin-user-modal" role="dialog" aria-modal="true">
+        <button class="icon-close" type="button" data-close-user>Закрыть</button>
+        <h2 data-user-modal-title>Пользователь</h2>
+        <form class="compact-form" data-user-form>
+          <input type="hidden" name="id">
+          <label>Ник <input name="username" required></label>
+          <label>Email <input name="email" type="email" required></label>
+          <label>Tenant ID <input name="tenantId" placeholder="UUID или пусто"></label>
+          <label>Роль
+            <select name="role">
+              <option value="RETAILER">RETAILER</option>
+              <option value="SUPPLIER">SUPPLIER</option>
+              <option value="ADMIN">ADMIN</option>
+            </select>
+          </label>
+          <div class="toolbar">
+            <button>Сохранить</button>
+            <button type="button" class="danger" data-delete-user>Удалить</button>
+          </div>
+        </form>
+      </section>
+    </div>
   </main>
   <script src="/app.js"></script>
   <script>yourOrder.initAdmin();</script>

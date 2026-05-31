@@ -8,11 +8,10 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">YourOrder</div>
+    <a class="brand" href="/">YourOrder</a>
     <nav class="nav">
-      <a href="/">Главная</a>
-      <a href="/products">Товары</a>
-      <a href="/merchant">Кабинет торговца</a>
+      <a href="/products" data-role="RETAILER,ADMIN">Товары</a>
+      <a href="/merchant" data-role="SUPPLIER,ADMIN">Кабинет торговца</a>
       <a href="/admin" data-admin-only>Админ</a>
     </nav>
     <div class="user" data-user>Гость</div>

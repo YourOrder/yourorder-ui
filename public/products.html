@@ -8,24 +8,56 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">YourOrder</div>
+    <a class="brand" href="/">YourOrder</a>
     <nav class="nav">
-      <a href="/">Главная</a>
-      <a href="/products">Товары</a>
-      <a href="/merchant">Кабинет торговца</a>
+      <a href="/products" data-role="RETAILER,ADMIN">Товары</a>
+      <a href="/merchant" data-role="SUPPLIER,ADMIN">Кабинет торговца</a>
       <a href="/admin" data-admin-only>Админ</a>
-      <a href="/login">Вход</a>
+      <a href="/login" data-guest-only>Вход</a>
     </nav>
     <div class="user" data-user>Гость</div>
   </header>
-  <main>
-    <div class="toolbar">
-      <h1>Каталог</h1>
-      <label>Страница <input name="page" type="number" min="0" value="0"></label>
-      <button data-load-products>Обновить</button>
+  <main class="catalog-page">
+    <div class="page-head">
+      <div>
+        <h1>Каталог</h1>
+        <p class="muted">Выберите товар, откройте подробности или сразу оформите заказ.</p>
+      </div>
+      <div class="catalog-controls">
+        <label>Страница <input name="page" type="number" min="0" value="0"></label>
+        <button data-load-products>Обновить</button>
+      </div>
     </div>
     <p class="status" data-status>Загрузка каталога.</p>
-    <section class="grid" data-products></section>
+    <section class="product-grid" data-products></section>
+    <section class="panel purchases-panel">
+      <div class="toolbar">
+        <h2>Мои покупки</h2>
+        <button type="button" data-load-orders>Обновить покупки</button>
+      </div>
+      <div data-buyer-orders></div>
+    </section>
+
+    <div class="modal-backdrop" data-product-modal hidden>
+      <section class="product-modal" role="dialog" aria-modal="true" aria-labelledby="product-modal-title">
+        <button class="icon-close" type="button" data-close-product>Закрыть</button>
+        <img class="product-modal-image" data-modal-image alt="">
+        <div class="product-hero">
+          <p class="eyebrow">Карточка товара</p>
+          <h2 id="product-modal-title" data-modal-name>Товар</h2>
+          <p class="price" data-modal-price></p>
+          <p class="muted" data-modal-payment></p>
+        </div>
+        <dl class="product-facts">
+          <div><dt>ID товара</dt><dd data-modal-id></dd></div>
+          <div><dt>ID компании</dt><dd data-modal-company></dd></div>
+        </dl>
+        <div class="toolbar">
+          <button data-modal-buy>Купить</button>
+          <button type="button" data-close-product>Вернуться</button>
+        </div>
+      </section>
+    </div>
   </main>
   <script src="/app.js"></script>
   <script>yourOrder.initProducts();</script>

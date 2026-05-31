@@ -8,56 +8,108 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">YourOrder</div>
+    <a class="brand" href="/">YourOrder</a>
     <nav class="nav">
-      <a href="/">Главная</a>
-      <a href="/products">Товары</a>
-      <a href="/merchant">Кабинет торговца</a>
+      <a href="/products" data-role="RETAILER,ADMIN">Товары</a>
+      <a href="/merchant" data-role="SUPPLIER,ADMIN">Кабинет торговца</a>
       <a href="/admin" data-admin-only>Админ</a>
-      <a href="/login">Вход</a>
+      <a href="/login" data-guest-only>Вход</a>
     </nav>
     <div class="user" data-user>Гость</div>
   </header>
-  <main>
-    <h1>Кабинет торговца</h1>
+  <main class="merchant-page">
+    <section class="merchant-hero">
+      <div>
+        <p class="eyebrow">Рабочее место продавца</p>
+        <h1>Кабинет торговца</h1>
+        <p class="muted">Выберите компанию, оформляйте карточки товаров с изображениями и смотрите продажи.</p>
+      </div>
+      <div class="merchant-summary">
+        <span>Активная компания</span>
+        <strong data-merchant-current-company>Не выбрана</strong>
+      </div>
+    </section>
     <p class="status" data-status>Управляйте компаниями и товарами.</p>
-    <section class="split">
-      <div class="panel">
-        <form class="form-panel" data-company-form>
-          <h2>Создать компанию</h2>
-          <label>Название <input name="name" value="Demo Company" required></label>
-          <button>Создать компанию</button>
-        </form>
+    <div class="section-tabs" role="tablist" aria-label="Кабинет торговца">
+      <button class="tab-button" type="button" role="tab" aria-selected="true" data-merchant-tab="companies">Компании</button>
+      <button class="tab-button" type="button" role="tab" aria-selected="false" data-merchant-tab="products">Товары</button>
+      <button class="tab-button" type="button" role="tab" aria-selected="false" data-merchant-tab="sales">Продажи</button>
+    </div>
 
-        <section class="form-panel" data-company-panel hidden>
-          <h2>Активная компания</h2>
-          <label>Продавать от лица
-            <select name="activeCompanyId" data-company-switch required></select>
-          </label>
-          <div class="toolbar">
-            <button type="button" data-refresh-company>Обновить</button>
-            <button type="button" class="danger" data-leave-company>Выйти из компании</button>
-          </div>
-          <form class="compact-form" data-add-seller-form>
-            <label>User ID <input name="userId" placeholder="UUID пользователя" required></label>
-            <button>Добавить пользователя</button>
+    <section data-merchant-panel="companies">
+      <div class="merchant-company-grid">
+        <section class="form-panel company-picker">
+          <h2>Мои компании</h2>
+          <p class="muted">Нажмите на компанию, чтобы работать от ее лица.</p>
+          <select class="visually-hidden" name="activeCompanyId" data-company-switch required></select>
+          <div class="company-list" data-company-list></div>
+
+          <form class="compact-form company-create" data-company-form>
+            <h3>Новая компания</h3>
+            <label>Название <input name="name" placeholder="Например: JGroup" required></label>
+            <button>Создать</button>
           </form>
-          <div data-company-sellers></div>
         </section>
 
+        <section class="form-panel company-details" data-company-panel hidden>
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Выбранная компания</p>
+              <h2 data-company-panel-title>Компания</h2>
+            </div>
+          </div>
+
+          <label>Название компании <input name="companyName" data-company-name placeholder="Название компании"></label>
+          <div class="toolbar">
+            <button type="button" data-update-company>Сохранить название</button>
+          </div>
+
+          <details class="advanced-panel">
+            <summary>Участники и доступ</summary>
+            <form class="compact-form" data-add-seller-form>
+              <label>User ID <input name="userId" placeholder="UUID пользователя" required></label>
+              <button>Добавить пользователя</button>
+            </form>
+            <div data-company-sellers></div>
+          </details>
+
+          <details class="advanced-panel danger-panel">
+            <summary>Опасные действия</summary>
+            <div data-company-danger-action></div>
+          </details>
+        </section>
+      </div>
+    </section>
+
+    <section data-merchant-panel="products" hidden>
+      <div class="merchant-products-layout">
         <form class="form-panel" data-product-form hidden>
-          <h2>Товар</h2>
-          <label>Название <input name="name" value="Demo Product" required></label>
-          <label>Описание <input name="description" value="Тестовый товар"></label>
+          <h2>Новый товар</h2>
+          <p class="muted" data-active-company-label></p>
+          <label>Название <input name="name" placeholder="Название товара" required></label>
+          <label>Картинка товара <input name="imageUrl" placeholder="https://..."></label>
+          <div class="image-preview" data-product-image-preview>Превью появится после ссылки</div>
           <label>Цена <input name="price" type="number" min="1" step="0.01" value="100" required></label>
           <label>Количество <input name="quantity" type="number" min="1" value="5" required></label>
           <button>Опубликовать товар</button>
         </form>
+
+        <section class="merchant-products">
+          <h2>Товары активной компании</h2>
+          <div data-merchant-products></div>
+        </section>
       </div>
-      <section>
-        <h2>Мои товары</h2>
-        <div data-merchant-products></div>
-      </section>
+    </section>
+
+    <section data-merchant-panel="sales" hidden>
+      <article class="panel">
+        <div class="toolbar">
+          <h2>Последние 50 продаж</h2>
+          <button type="button" data-load-sales>Обновить</button>
+          <button type="button" data-export-sales>Скачать Excel</button>
+        </div>
+        <div data-sales-list></div>
+      </article>
     </section>
   </main>
   <script src="/app.js"></script>
